@@ -48,6 +48,9 @@ table Orders
 	measure 'Sales IND' = IF(sum(Orders[Sales])>10000,"High","Low")
 		lineageTag: 8fa2c2f4-3b3d-4483-8bc0-03c0b0d0549d
 
+	measure SelectedCategory = SELECTEDVALUE(Orders[Category])
+		lineageTag: 088e9fd1-f599-4bec-850c-20ced237056c
+
 	/// Represents the Invoice Number
 	column 'Order ID'
 		dataType: string
