@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Orders","People","Returns","Tbl 1","Tbl2","Table","Students","Subjects","StudentSubject"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop"]
+
+ref table DateTableTemplate_b61ba593-8a2b-4536-8f87-b85b68df1662
+ref table Orders
+ref table LocalDateTable_b7953794-8c72-4829-905c-f9a15c105d62
+ref table People
+ref table Returns
+ref table 'Tbl 1'
+ref table LocalDateTable_3ad0e4bb-2212-44d7-b497-8482df794625
+ref table Tbl2
+ref table LocalDateTable_7243db73-8a86-45e8-81e3-3b8294886f60
+ref table Table
+ref table Metrics
+ref table Summarization
+ref table Students
+ref table Subjects
+ref table StudentSubject
+ref table Date
+ref table LocalDateTable_1017d19c-0f87-43e9-a011-5dff1417a0c6
+
+ref cultureInfo en-US
+

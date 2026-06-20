@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SampleSuperstore_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e1aab31-8416-874a-4e33-da8bf6cf7a60"
+  }
+}

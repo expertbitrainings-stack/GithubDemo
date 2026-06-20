@@ -1,0 +1,42 @@
+relationship b19c7407-bc85-40bd-907c-ebe6ae780ce8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Ship Date'
+	toColumn: LocalDateTable_9e2c6cdb-56ce-416f-880c-5957bf836a9a.Date
+
+relationship AutoDetected_65f612be-889b-4451-bd61-7d2a5e86abee
+	fromColumn: Orders.Region
+	toColumn: People.Region
+
+relationship 2b09be11-346a-174d-a6a4-945e49fb0a96
+	fromColumn: Orders.'Order ID'
+	toColumn: Returns.'Order ID'
+
+relationship 3475504a-8526-4de6-b730-14b34fd9bc24
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_16212992-4db7-4b7e-8a1c-b162eed4d0a1.Date
+
+relationship 48de8bb0-49fd-10a9-8c4c-54c3526e7133
+	fromColumn: Orders.'Order Date'
+	toColumn: Date.Date
+
+relationship 0758b155-3cff-4063-bb9a-b1dcb8a2f5d6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.'Previous Year'
+	toColumn: LocalDateTable_7167c166-ce5a-4abd-a3d3-115f020c2414.Date
+
+relationship deef056e-cd55-4194-8b56-9941522d2853
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Invoices.OrderDate
+	toColumn: LocalDateTable_311a7b2f-9424-4f95-a5b6-d49dfa7344a3.Date
+
+relationship 1a4e0232-a132-4311-8902-68ab5c0b5007
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Invoices.RequiredDate
+	toColumn: LocalDateTable_b5543b30-7130-4e34-a6f3-ff5092028d6c.Date
+
+relationship 2e05f12e-9377-41cc-a4fc-2069035345b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Invoices.ShippedDate
+	toColumn: LocalDateTable_f65be7b5-ee70-4e9a-a3b7-fdd9951da3e8.Date
+

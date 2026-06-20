@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 24-05-2026 12:07:07.
+queryGroup 'Query Errors - 24-05-2026 12:07:07'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Orders","People","Returns","Date Validation","Errors in Date Validation","folder location","Orders (2)","Orders (3)"]
+
+ref table Orders
+ref table DateTableTemplate_dc9aa98b-b794-416a-a98b-f75430fc2498
+ref table LocalDateTable_c91f6d04-ce7c-473f-84e4-b03da248a4e2
+ref table LocalDateTable_90482ed9-54e1-4f65-b6f3-8360db1d9cfb
+ref table People
+ref table Returns
+ref table 'Date Validation'
+ref table LocalDateTable_c5a83566-90c9-4683-ad0e-a811850aa3c4
+ref table LocalDateTable_1fbf841a-b3c5-46ce-958d-6aac19d78878
+ref table LocalDateTable_15739d58-2b4d-464f-b37f-769ea564212c
+ref table 'Orders (2)'
+ref table 'Orders (3)'
+ref table LocalDateTable_3152f319-0748-44ed-836d-e014be35303b
+ref table LocalDateTable_d26cb353-1c33-4f53-9238-84ea006f525c
+ref table LocalDateTable_4f3f770b-5868-46da-836b-16cf7040ee60
+ref table LocalDateTable_f5673034-3d08-4fcf-bd82-3f743268b4ef
+
+ref cultureInfo en-US
+

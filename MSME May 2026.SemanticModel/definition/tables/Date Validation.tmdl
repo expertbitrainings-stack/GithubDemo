@@ -1,0 +1,33 @@
+table 'Date Validation'
+	lineageTag: 8afdfe58-0c97-4b72-ac67-2751731b3652
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f8257516-6b54-4adb-8f34-35157dc63197
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: ab76b9a8-f6aa-4b31-a733-3363dbf23c1c
+			defaultHierarchy: LocalDateTable_15739d58-2b4d-464f-b37f-769ea564212c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Date Validation' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjDUByIjAyMzpVgdIBfCigUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Date = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Date", type date}}),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type", {{"Date", #date(2026, 1, 1)}})
+				in
+				    #"Replaced Errors"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,19 @@
+table Summarization
+	lineageTag: 43ae508f-716f-4745-bc00-e5d4791eeced
+
+	column sales2
+		lineageTag: dba2f9f1-512f-4760-b723-35d188c51935
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [sales2]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Summarization = calculated
+		mode: import
+		source = SELECTCOLUMNS(Orders,"sales2",SUM(Orders[Sales]))
+
+	annotation PBI_Id = bd9a6f7372a944948f0b15b9ded4c08b
+

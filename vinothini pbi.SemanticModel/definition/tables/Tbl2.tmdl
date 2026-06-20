@@ -1,0 +1,87 @@
+table Tbl2
+	isHidden
+	lineageTag: 5268665d-e126-4997-8d7f-4b1e0c88f058
+
+	column ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b94723b-6a4d-4b09-a48b-bed861b450d2
+		summarizeBy: count
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employee
+		dataType: string
+		isHidden
+		lineageTag: b373682f-e4e0-4aaa-a46b-f6ceab588ddb
+		summarizeBy: none
+		sourceColumn: Employee
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Login Time'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52c27dd4-1702-4c6b-9ab6-30171811ed95
+		summarizeBy: sum
+		sourceColumn: Login Time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logout Time'
+		dataType: dateTime
+		isHidden
+		formatString: Long Time
+		lineageTag: ca97310c-8a9c-4ff7-976f-9965699a38d8
+		summarizeBy: none
+		sourceColumn: Logout Time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 76baf447-79c6-47f6-af52-695ac9c12973
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 3c621eb4-b278-4d90-984e-97cb860bb337
+			defaultHierarchy: LocalDateTable_7243db73-8a86-45e8-81e3-3b8294886f60.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Tbl2 = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUXLMKchIBNKGBkDCvCAXzNQ3NtA3MjAyVYqNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [ID = _t, Employee = _t, #"Login Time" = _t, #"Logout Time" = _t, Date = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"ID", Int64.Type}, {"Employee", type text}, {"Login Time", Int64.Type}, {"Logout Time", type time}, {"Date", type date}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

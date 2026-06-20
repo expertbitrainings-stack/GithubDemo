@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DAXLearn2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ee4527b9-262d-b4de-451a-c4d1ebdef07b"
+  }
+}

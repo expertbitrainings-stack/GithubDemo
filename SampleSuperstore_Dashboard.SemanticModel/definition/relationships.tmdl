@@ -1,0 +1,18 @@
+relationship af348b7a-8443-47fd-bb01-b4d4224879fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Ship Date'
+	toColumn: LocalDateTable_6ea0192d-f3ee-4d7f-bf34-9b384e167fa8.Date
+
+relationship 5d95951c-1a18-e365-fb24-b3950d5e0f7a
+	fromColumn: Orders.'Order ID'
+	toColumn: Returns.'Order ID'
+
+relationship cd8708ea-68b8-4b4f-aea0-be282f76a853
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_a085beb9-07a2-4414-9dba-cf991f82244f.Date
+
+relationship 8b625a1c-210a-88a9-fdd6-b8cb7f2e30fc
+	fromColumn: Orders.'Order Date'
+	toColumn: DateTable.Date
+

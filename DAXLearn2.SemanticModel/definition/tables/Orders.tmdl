@@ -1,0 +1,253 @@
+table Orders
+	lineageTag: 82e5b358-9cae-4edf-91fb-543de11bd2fe
+
+	measure Pp_Sales = CALCULATE(SUM(Orders[Sales]), PARALLELPERIOD(Orders[Order Date], -1, YEAR))
+		lineageTag: 0d01df49-6daa-40e7-892d-92c3a916e5f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Sp_LY_Sales = CALCULATE(sum(Orders[Sales]), SAMEPERIODLASTYEAR(Orders[Order Date]))
+		lineageTag: 83d7a807-d613-4b65-a7eb-98be6ffe4411
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PreviousYear_Sales = CALCULATE(SUM(Orders[Sales]), PREVIOUSYEAR(Orders[Order Date]))
+		lineageTag: baff77ac-008e-402c-ac14-d3290f64ff44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure previousyear_sales2 = CALCULATE(SUM(Orders[Sales]), PREVIOUSYEAR(Orders[Order Date]))
+		lineageTag: ff4c5137-be35-4ee7-8c3c-c1d4085db45d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ParallelPeriod_sales = CALCULATE(SUM(Orders[Sales]), PARALLELPERIOD(Orders[Order Date], -1, YEAR))
+		lineageTag: b1951f90-9be7-4690-acf9-ea03bc02c335
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSales = calculate(sum(Orders[Sales]),All(Orders[Order Date]))
+		lineageTag: d058039f-2040-4788-9ef6-106112242b3d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PrevYearSales = CALCULATE(SUM(Orders[Sales]), DATEADD('Date'[Date], -1, YEAR))
+		lineageTag: d31d6855-049c-4fe8-a0b5-6093092cb3e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: da12108b-25ef-4cc2-9745-36a295d5e473
+		summarizeBy: none
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 936cbd3a-cf4a-4c52-a0dc-48fd269524c0
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b51635e-4dee-4b0b-81fe-6732d3027d31
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b358f19c-ed9d-4bfa-a7eb-7b8ef29724f8
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variation
+			isDefault
+			relationship: 0f9afc78-e09a-4974-aeb5-917fb7eb72fb
+			defaultHierarchy: LocalDateTable_a2022bb8-de54-4d01-b5ee-ac1936a3813b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 631ee7d9-b21a-4bd6-ab45-9a4a7d9d0862
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 5f6cc067-c738-42f6-baaf-368cd8a7ae71
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 5bb8871e-5258-46d0-9521-ba4e20ebcf12
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 812665f4-eb27-4172-9fd2-66174531f049
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country/Region
+		dataType: string
+		lineageTag: a5cbf370-7b1e-4cc4-bdb4-9b800026bdf2
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 4f5ad905-513c-4318-b051-696edd536f45
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 9a46f538-9d59-4dd1-a3fb-21858f6f025f
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e9f7e6f-5a40-4968-bfea-b7a3c2697cb3
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: b0b1eb33-ba5d-49c7-8d0a-bc0919d3c855
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 2243d9cb-3523-42a0-b2cc-d05e7dad1eac
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: ed0f181e-1a8e-4c0e-859d-200930c86a6a
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 1d173308-2ea0-4ba9-9fa3-9d6504acbcf4
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: b5ebf430-d127-4301-96d1-c6c08656636d
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 768ea29b-db2e-454b-9540-1b36cac783c4
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 9947589d-9f27-440c-9cb5-f4842e4c2cfe
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: 8d7420bc-265c-45ed-8b93-f6a5b6f43f8e
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: d0b65b06-bd6e-46f5-a192-950300c2014e
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column categoryCode = LEFT(Orders[Product ID], 3)
+		lineageTag: 6981c24c-2323-4038-85b4-f14ccefcc707
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode = RIGHT(Orders[Product ID], 8)
+		lineageTag: fa372f9a-f1c5-4906-bbd7-4bbc483f9979
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\HP\Downloads\Sample - Superstore.xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,419 @@
+table Orders
+	lineageTag: a676c6e2-3573-4bad-b7fa-ba5965830323
+
+	measure 'Sales IND' = IF(SUM(Orders[Sales])>10000, "High", "Low")
+		lineageTag: b4f26e4a-2112-4ded-8794-a146fdc7ac5b
+
+	measure 'Sales Deep IND' = IF(SUM(Orders[Sales])>0 && SUM(Orders[Sales])<10000,"High",(IF(SUM(Orders[Sales])>=10000, "Highest","Lowest")))
+		lineageTag: 2dcc3f3f-9b2c-4ce8-8fae-617716e2069e
+
+	measure 'Western Sales' = CALCULATE(SUM(Orders[Sales]),FILTER(Orders,Orders[Region]="West" && SUM(Orders[Profit])>0))
+		lineageTag: 099f8a1a-a280-4baa-b2fa-9167e774f5ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales check' = CALCULATE(SUM(Orders[Sales]),FILTER(Orders, Orders[Region]="East"))
+		lineageTag: fb622263-3440-4d01-927c-883771b1054a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cost = SUM(Orders[Sales])-SUM(Orders[Profit])
+		lineageTag: a417cbdc-7bed-415c-aca8-c360dbd2553a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit %' = (SUM(Orders[Sales])-SUM(Orders[Profit]))/SUM(Orders[Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 13fe4100-37cc-40aa-9161-fa2e472562b6
+
+	measure Coalesce =
+			COALESCE([Sales check],SUM(Orders[Profit]),SUM
+			(Orders[Sales]))
+		lineageTag: fa8b1b7a-392c-4b26-9784-6395ca2f19d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Sales_DateAdd = CALCULATE(SUM(Orders[Sales]),DATEADD('Date'[Date],-1,YEAR))
+		lineageTag: 9716beef-6f47-4ef7-b6c6-5bcbc4aeed8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SM_PY_LY = CALCULATE(SUM(Orders[Sales]),SAMEPERIODLASTYEAR('Date'[Date]))
+		lineageTag: 08845ffe-186d-4c50-8f3d-863b13913e56
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SM_PP = CALCULATE(SUM(Orders[Sales]), PARALLELPERIOD('Date'[Date],-1,MONTH))
+		lineageTag: 3cdd55df-57db-418a-91f6-347735a78e15
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost MS' = SUM(Orders[Sales])-SUM(Orders[Profit])
+		lineageTag: d0e031a0-7650-4729-94df-1aacaec8e6cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: fe6f49d0-a341-4e65-8703-ad2376906121
+		summarizeBy: none
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 0f85d96c-7c57-4b9a-b784-bc1be210df82
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ea9f4b77-b3db-49b4-9fe0-6714e6fc828d
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd8bc22b-e8d2-4e86-aaa6-62d199fcec4c
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variation
+			isDefault
+			relationship: b19c7407-bc85-40bd-907c-ebe6ae780ce8
+			defaultHierarchy: LocalDateTable_9e2c6cdb-56ce-416f-880c-5957bf836a9a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 3b149a26-d9d4-46d7-b592-6a8fe3d4ce78
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: a191ff7d-3091-48ef-b877-d67bbceea3c9
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 4a34676f-c2fa-4d70-a37e-3f500e26c0ce
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 440cb92a-109c-473f-9be8-43365c5e361a
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: a9c5b9c7-f72e-4549-a1c7-4ab84d7d5baf
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d3ca285d-09d2-4f76-8991-d61e722cd2d1
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Orders","TableItemName":"State (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Postal Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 75aedbff-19fe-4b9b-887c-db35514a3d41
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 24c447f7-75b7-4202-9abe-320e4ec3c332
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 9547b260-4f87-43c4-b31c-baa85ad905eb
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 5428abcf-525c-42be-b79c-a62d5f7885a8
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: e28ab325-513f-4d99-b599-bb381440f4e8
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: cd126834-e3dd-4bbd-aaea-b2a2024cddc1
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: c909c90d-564d-47e6-aa42-f1d62b03f0f2
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: db19d462-eb8e-406c-9733-bbcb6731b740
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d302b475-4b96-4226-a3ac-e9c1f0487c23
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		lineageTag: f5b2ca55-f221-42ab-b117-e60f64c6140c
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: 71318948-4885-4972-838d-bffc750b424d
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category Code'
+		dataType: string
+		lineageTag: 0fb0b1f5-d754-4951-89ad-7d39ffb85ac6
+		summarizeBy: none
+		sourceColumn: Sub Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 27e2027b-7f30-4236-9894-318457219070
+		summarizeBy: none
+		sourceColumn: Product Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Code'
+		dataType: string
+		lineageTag: 354288f8-e75c-4094-8fb7-75e65a2ee2d1
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Consumer Code'
+		dataType: string
+		lineageTag: 943011d2-a4f7-49c6-8d3e-20b4a3f3f19f
+		summarizeBy: none
+		sourceColumn: Consumer Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Orders'[State]),
+				"(Blank)",
+				'Orders'[State] IN {"Alabama",
+					"Arizona",
+					"Arkansas"},
+				"A",
+				'Orders'[State] IN {"Delaware",
+					"District of Columbia",
+					"Florida",
+					"Georgia",
+					"Idaho",
+					"Illinois",
+					"Indiana",
+					"Iowa"},
+				"DD",
+				'Orders'[State] IN {"California",
+					"Colorado",
+					"Connecticut",
+					"Kansas",
+					"Kentucky",
+					"Louisiana",
+					"Maine",
+					"Maryland",
+					"Massachusetts",
+					"Michigan",
+					"Minnesota",
+					"Mississippi",
+					"Missouri",
+					"Montana",
+					"Nebraska",
+					"Nevada",
+					"New Hampshire",
+					"New Jersey",
+					"New Mexico",
+					"New York",
+					"North Carolina",
+					"North Dakota",
+					"Ohio",
+					"Oklahoma",
+					"Oregon",
+					"Pennsylvania",
+					"Rhode Island",
+					"South Carolina",
+					"South Dakota",
+					"Tennessee",
+					"Texas",
+					"Utah",
+					"Vermont",
+					"Virginia",
+					"Washington",
+					"West Virginia",
+					"Wisconsin",
+					"Wyoming"},
+				"Other",
+				'Orders'[State]
+			)
+		lineageTag: 28743672-c074-4ecc-8b40-5f692c71e34e
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Orders"
+				          }
+				        },
+				        "Property": "State"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"o","Entity":"Orders"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"o"}},"Property":"State"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"A","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"o"}},"Property":"State"}}],"Values":[[{"Literal":{"Value":"'Alabama'"}}],[{"Literal":{"Value":"'Arizona'"}}],[{"Literal":{"Value":"'Arkansas'"}}]]}}},{"DisplayName":"DD","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"o"}},"Property":"State"}}],"Values":[[{"Literal":{"Value":"'Delaware'"}}],[{"Literal":{"Value":"'District of Columbia'"}}],[{"Literal":{"Value":"'Florida'"}}],[{"Literal":{"Value":"'Georgia'"}}],[{"Literal":{"Value":"'Idaho'"}}],[{"Literal":{"Value":"'Illinois'"}}],[{"Literal":{"Value":"'Indiana'"}}],[{"Literal":{"Value":"'Iowa'"}}]]}}},{"DisplayName":"Other","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"o"}},"Property":"State"}}],"Values":[[{"Literal":{"Value":"'California'"}}],[{"Literal":{"Value":"'Colorado'"}}],[{"Literal":{"Value":"'Connecticut'"}}],[{"Literal":{"Value":"'Kansas'"}}],[{"Literal":{"Value":"'Kentucky'"}}],[{"Literal":{"Value":"'Louisiana'"}}],[{"Literal":{"Value":"'Maine'"}}],[{"Literal":{"Value":"'Maryland'"}}],[{"Literal":{"Value":"'Massachusetts'"}}],[{"Literal":{"Value":"'Michigan'"}}],[{"Literal":{"Value":"'Minnesota'"}}],[{"Literal":{"Value":"'Mississippi'"}}],[{"Literal":{"Value":"'Missouri'"}}],[{"Literal":{"Value":"'Montana'"}}],[{"Literal":{"Value":"'Nebraska'"}}],[{"Literal":{"Value":"'Nevada'"}}],[{"Literal":{"Value":"'New Hampshire'"}}],[{"Literal":{"Value":"'New Jersey'"}}],[{"Literal":{"Value":"'New Mexico'"}}],[{"Literal":{"Value":"'New York'"}}],[{"Literal":{"Value":"'North Carolina'"}}],[{"Literal":{"Value":"'North Dakota'"}}],[{"Literal":{"Value":"'Ohio'"}}],[{"Literal":{"Value":"'Oklahoma'"}}],[{"Literal":{"Value":"'Oregon'"}}],[{"Literal":{"Value":"'Pennsylvania'"}}],[{"Literal":{"Value":"'Rhode Island'"}}],[{"Literal":{"Value":"'South Carolina'"}}],[{"Literal":{"Value":"'South Dakota'"}}],[{"Literal":{"Value":"'Tennessee'"}}],[{"Literal":{"Value":"'Texas'"}}],[{"Literal":{"Value":"'Utah'"}}],[{"Literal":{"Value":"'Vermont'"}}],[{"Literal":{"Value":"'Virginia'"}}],[{"Literal":{"Value":"'Washington'"}}],[{"Literal":{"Value":"'West Virginia'"}}],[{"Literal":{"Value":"'Wisconsin'"}}],[{"Literal":{"Value":"'Wyoming'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column Switch = SWITCH(TRUE(),Orders[Region]="West","W", Orders[Region]="East","E", Orders[Region]="West","W","S")
+		lineageTag: 1d4d3e54-63fb-4cac-a8f3-04d3a5686595
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Switch 2' = SWITCH(Orders[Region],"West","W", "East", "E", "South","S","N")
+		lineageTag: bf147fb0-bced-4739-88ca-527e1e843a5d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Code' = LEFT(Orders[Product ID],3)
+		lineageTag: 24a194d2-2246-40e4-a76c-5350e668df03
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Code_1' = RIGHT(Orders[Product ID],8)
+		lineageTag: 9899d930-ccbd-42bf-b0be-1a7fb0558a26
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country/Region
+		dataType: string
+		lineageTag: e2874c66-c5f0-4b16-8221-e881b085b95a
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Win10\Downloads\Sample - Superstore (2).xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    Custom1 = #"Promoted Headers",
+				    #"Filtered Rows" = Table.SelectRows(Custom1, each ([City] <> "Alexandria" and [City] <> "Arlington")),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type", "Product ID", "Product ID - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "Product ID - Copy", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"Product ID - Copy.1", "Product ID - Copy.2", "Product ID - Copy.3"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Product ID - Copy.1", type text}, {"Product ID - Copy.2", type text}, {"Product ID - Copy.3", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Product ID - Copy.1", "Product Category"}, {"Product ID - Copy.2", "Sub Category Code"}, {"Product ID - Copy.3", "Product Code"}}),
+				    #"Inserted Replaced Text" = Table.AddColumn(#"Renamed Columns", "Replaced Text", each Text.Replace(Text.Upper([Country]), "NITED STATE", ""), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Replaced Text",{{"Replaced Text", "Country Code"}}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Renamed Columns1", "Text Before Delimiter", each Text.BeforeDelimiter([Customer ID], "-"), type text),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Inserted Text Before Delimiter",{{"Text Before Delimiter", "Consumer Code"}}),
+				    #"Kept First Rows" = Table.FirstN(#"Renamed Columns2",#"Limit"),
+				    #"Data Limit" = if Limit=0 then #"Renamed Columns2" else  #"Kept First Rows"
+				in
+				     #"Data Limit"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

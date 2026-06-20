@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Orders","People","Returns","Limit","Table","PATH","Invoices","DB Server Name/URL"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop"]
+
+ref table Orders
+ref table DateTableTemplate_5d7bef38-7b58-4954-8247-71f7b511f657
+ref table LocalDateTable_9e2c6cdb-56ce-416f-880c-5957bf836a9a
+ref table People
+ref table Returns
+ref table Table
+ref table Date
+ref table LocalDateTable_16212992-4db7-4b7e-8a1c-b162eed4d0a1
+ref table LocalDateTable_7167c166-ce5a-4abd-a3d3-115f020c2414
+ref table Invoices
+ref table LocalDateTable_311a7b2f-9424-4f95-a5b6-d49dfa7344a3
+ref table LocalDateTable_b5543b30-7130-4e34-a6f3-ff5092028d6c
+ref table LocalDateTable_f65be7b5-ee70-4e9a-a3b7-fdd9951da3e8
+
+ref cultureInfo en-US
+

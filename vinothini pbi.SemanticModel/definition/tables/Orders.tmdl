@@ -1,0 +1,220 @@
+table Orders
+	lineageTag: 623785f7-d430-4f0b-9084-93e4df21e546
+
+	measure Sales_PY = CALCULATE(SUM(Orders[Sales]),DATEADD('Date'[Date],-1,YEAR))
+		lineageTag: 4dd23de1-d4b2-4fb7-8ac2-c1526b4eac45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PY Sales' = CALCULATE(SUM(Orders[Sales]),PREVIOUSYEAR('Date'[Date]))
+		lineageTag: 0233c3e7-9bb6-44ea-8f56-0f5af586f8d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d95db6e-9190-4072-a965-d64ba8482f74
+		summarizeBy: none
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 36265c7e-8de3-4512-bcbc-cfb0c1674628
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 765f36b9-ba6d-4e7a-b33b-87484d0237f2
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04129f2f-aa0a-49e3-b0d1-7a11fa47ae89
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variation
+			isDefault
+			relationship: 3034fac7-04d4-433e-b5a4-1c8988a25d13
+			defaultHierarchy: LocalDateTable_b7953794-8c72-4829-905c-f9a15c105d62.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 4efd1948-475c-4218-b175-5ee4fa06dcb2
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 7db878e8-44b3-4d33-9f86-b69f4bdb9d7d
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: f365c4e2-20ed-4d0e-bb0b-d573f249a61b
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 14c624f0-ac6b-4747-8fdf-c59d588c3e34
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country/Region
+		dataType: string
+		lineageTag: e17bc268-ff58-4111-b473-f48edb9f3bdd
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e7fa6716-e347-4ea7-add1-3daf7e816360
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 5ab7a3d0-a3f7-4aa0-a612-7dcece3fe6f5
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b19ec8f-7d0b-459f-8eb4-a550cd6898ba
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 6f766ede-3adb-44a1-92a4-87ffa9d8b3e3
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 55d30135-111e-47f5-b3a3-62ec209d63a0
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6b9658a2-a14a-43ea-ac0f-0943ab0bef07
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: cef07e55-3d5c-462d-96fb-d7ad078bdd7e
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: f4ea9898-1c2f-4dd6-adfd-4dbf205ac62b
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		displayFolder: Metrics
+		lineageTag: 724c7961-1b9b-456b-b917-bbeec1bafd49
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		displayFolder: Metrics
+		lineageTag: 1e8b03fb-05d8-4992-86c7-c1be9ddf65a6
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		displayFolder: Metrics
+		lineageTag: 64301d23-a059-43bc-a1ea-5ff1e7829bcd
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		displayFolder: Metrics
+		lineageTag: c3a8c8a8-80a4-4aa2-96fc-e41c0ab65326
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\Tableau\Sample - Superstore (2).xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

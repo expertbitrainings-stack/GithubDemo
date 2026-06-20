@@ -1,0 +1,32 @@
+table Subjects
+	lineageTag: 3e47d3d9-c37c-416d-b859-9d35414a119d
+
+	column SubjectID
+		dataType: int64
+		formatString: 0
+		lineageTag: b3be8087-a311-49f2-811f-52148250ba7a
+		summarizeBy: none
+		sourceColumn: SubjectID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubjectName
+		dataType: string
+		lineageTag: 921415f9-434d-4703-95a7-dc92ffe12aac
+		summarizeBy: none
+		sourceColumn: SubjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Subjects = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("(localdb)\MSSQLLocalDB"),
+				    Northwind = Source{[Name="Northwind"]}[Data],
+				    dbo_Subjects = Northwind{[Schema="dbo",Item="Subjects"]}[Data]
+				in
+				    dbo_Subjects
+
+	annotation PBI_ResultType = Table
+

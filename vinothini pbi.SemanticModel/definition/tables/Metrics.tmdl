@@ -1,0 +1,45 @@
+table Metrics
+	lineageTag: e394d027-c560-4fcc-9464-5d7acbe959c1
+
+	measure 'Sum of Sales YTD' =
+			
+			IF(
+				ISFILTERED('Date'[Date]),
+				ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+				TOTALYTD(SUM('Orders'[Sales]), 'Date'[Date].[Date])
+			)
+		lineageTag: 5a0bf3c5-af5b-4ae8-92a2-9bd1ac21f416
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "YearToDate"
+				}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country/Region
+		isHidden
+		lineageTag: 75221d5b-3c8a-4515-bde0-a98c4ca8926e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Orders[Country/Region]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales1
+		lineageTag: 41bf2055-c4de-45b6-bf9c-0d0682b1817b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sales1]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Metrics = calculated
+		mode: import
+		source = SUMMARIZE(Orders,Orders[Country/Region],"Sales1",SUM(Orders[Sales]))
+
+	annotation PBI_Id = 21c32fa8b7f14a1b87e168d8b742f5e6
+

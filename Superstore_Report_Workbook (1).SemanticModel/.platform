@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Superstore_Report_Workbook (1)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "888b4a6c-3af9-9df4-4cc0-e9d21a6949a6"
+  }
+}

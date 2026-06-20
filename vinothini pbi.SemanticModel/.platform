@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "vinothini pbi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0888c979-7d00-925d-4a82-3018466bf4aa"
+  }
+}

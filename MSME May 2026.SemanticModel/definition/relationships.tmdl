@@ -1,0 +1,65 @@
+relationship 602ee337-6822-4b36-90a1-9c7c31218a7f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Order Date'
+	toColumn: LocalDateTable_c91f6d04-ce7c-473f-84e4-b03da248a4e2.Date
+
+relationship 2e99a05f-c931-4684-9cb3-45ca0b7acd20
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Ship Date'
+	toColumn: LocalDateTable_90482ed9-54e1-4f65-b6f3-8360db1d9cfb.Date
+
+relationship cbdeeb91-d334-4de2-a731-411b02f2a95b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.SOM
+	toColumn: LocalDateTable_c5a83566-90c9-4683-ad0e-a811850aa3c4.Date
+
+relationship 4263492e-e8ff-42a9-87fa-7e4d58d20dfa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.EOM
+	toColumn: LocalDateTable_1fbf841a-b3c5-46ce-958d-6aac19d78878.Date
+
+relationship ab76b9a8-f6aa-4b31-a733-3363dbf23c1c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Date Validation'.Date
+	toColumn: LocalDateTable_15739d58-2b4d-464f-b37f-769ea564212c.Date
+
+relationship a4fb9bcf-0cf8-c050-8bdc-64eb3ab12537
+	fromColumn: Orders.'Order ID'
+	toColumn: Returns.'Order ID'
+
+relationship ae2e0901-3613-4c8e-af44-80449c5e9f7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Orders (3)'.'Order Date'
+	toColumn: LocalDateTable_3152f319-0748-44ed-836d-e014be35303b.Date
+
+relationship d7ec3fe8-5343-404b-af25-b7e89dbbd427
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Orders (3)'.'Ship Date'
+	toColumn: LocalDateTable_d26cb353-1c33-4f53-9238-84ea006f525c.Date
+
+relationship 6356f1ef-46c3-408e-a551-1da072018242
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Orders (3)'.SOM
+	toColumn: LocalDateTable_4f3f770b-5868-46da-836b-16cf7040ee60.Date
+
+relationship a6303c31-7008-4dbe-a1d3-c889ab265891
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Orders (3)'.EOM
+	toColumn: LocalDateTable_f5673034-3d08-4fcf-bd82-3f743268b4ef.Date
+
+relationship AutoDetected_7275046b-542b-4bf9-be45-04ebfafbca77
+	fromColumn: 'Orders (3)'.Category
+	toColumn: 'Orders (2)'.Category
+
+relationship AutoDetected_6b2632a0-3a51-4a39-a171-18a29a1a3e80
+	fromColumn: Orders.Category
+	toColumn: 'Orders (2)'.Category
+
+relationship AutoDetected_14847553-33a0-475f-8d57-0804809ee585
+	fromColumn: Orders.Region
+	toColumn: People.Region
+
+relationship AutoDetected_1b5cf551-8d5f-4665-bd1d-b79fe611a325
+	fromColumn: 'Orders (3)'.Region
+	toColumn: People.Region
+

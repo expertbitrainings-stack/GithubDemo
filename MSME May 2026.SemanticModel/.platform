@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MSME May 2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c83b2996-5738-a04b-4f91-429de1d18e0a"
+  }
+}

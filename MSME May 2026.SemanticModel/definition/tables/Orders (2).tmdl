@@ -1,0 +1,52 @@
+table 'Orders (2)'
+	lineageTag: 5012c87d-33f2-491a-aa12-4efc216ff37a
+
+	column Category
+		dataType: string
+		lineageTag: e3ea2f40-a8bd-410d-8b62-006b8b3911e0
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 8a03baa3-09ee-424d-90e7-c81e647a3cd5
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Orders (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Win10\Downloads\Sample - Superstore (4).xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type", "Product ID", "Product ID - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "Product ID - Copy", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"Product ID - Copy.1", "Product ID - Copy.2", "Product ID - Copy.3"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Product ID - Copy.1", type text}, {"Product ID - Copy.2", type text}, {"Product ID - Copy.3", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Product ID - Copy.1", "Category Code"}, {"Product ID - Copy.2", "Subcategory Code"}, {"Product ID - Copy.3", "Product Code"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","United States","US",Replacer.ReplaceText,{"Country/Region"}),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Replaced Value", "Customer Name", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"Customer Name.1", "Customer Name.2"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Split Column by Delimiter1",{{"Customer Name.2", "Last Name"}, {"Customer Name.1", "First Name"}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Renamed Columns1", "Order Date", "Order Date - Copy"),
+				    #"Calculated Start of Month" = Table.TransformColumns(#"Duplicated Column1",{{"Order Date - Copy", Date.StartOfMonth, type date}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Calculated Start of Month",{{"Order Date - Copy", "Start of Month"}}),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Renamed Columns2", "Order Date", "Order Date - Copy"),
+				    #"Calculated End of Month" = Table.TransformColumns(#"Duplicated Column2",{{"Order Date - Copy", Date.EndOfMonth, type date}}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Calculated End of Month",{{"Order Date - Copy", "EOM"}, {"Start of Month", "SOM"}}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Renamed Columns3", "Text Before Delimiter", each Text.BeforeDelimiter([Order ID], "-"), type text),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Inserted Text Before Delimiter",{{"Text Before Delimiter", "Country Code"}}),
+				    #"Grouped Rows" = Table.Group(#"Renamed Columns4", {"Category"}, {{"Sales", each List.Sum([Sales]), type nullable number}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

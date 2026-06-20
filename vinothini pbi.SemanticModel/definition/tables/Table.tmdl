@@ -1,0 +1,42 @@
+table Table
+	lineageTag: 744c34bd-8778-4348-9f0e-bf4ba62b322c
+
+	column Country
+		dataType: string
+		lineageTag: a2d85364-90e4-4508-a6de-276733f4f28c
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 93e0e9cb-8d62-486a-bf8f-70033bad3ced
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: a9afd27f-432c-4fb9-ac0e-a86e68c6bdfd
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCg1W0lEyBGIjKG1oAARKsTpAKW+QsJExkDQ2NgGSJiamQNIULB8LAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Country = _t, Jan = _t, Feb = _t, March = _t, April = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Country", type text}, {"Jan", Int64.Type}, {"Feb", Int64.Type}, {"March", Int64.Type}}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Changed Type", {"Country"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "Year"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

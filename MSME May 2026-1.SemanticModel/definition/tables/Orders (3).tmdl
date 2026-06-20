@@ -1,0 +1,299 @@
+table 'Orders (3)'
+	lineageTag: b7241426-d638-45f1-b2a9-69c24a157ed4
+
+	column 'Row ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 53c0f3e0-bfc2-4d08-a7b5-3cb782e52c30
+		summarizeBy: count
+		sourceColumn: Row ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 41298439-7af4-48e6-93f6-6652c8660a24
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ba4f50d6-a27c-46c9-aa1c-8296e924164b
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: ae2e0901-3613-4c8e-af44-80449c5e9f7e
+			defaultHierarchy: LocalDateTable_3152f319-0748-44ed-836d-e014be35303b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 877b49ba-d7f8-484a-8440-d4ade9d3dc25
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variation
+			isDefault
+			relationship: d7ec3fe8-5343-404b-af25-b7e89dbbd427
+			defaultHierarchy: LocalDateTable_d26cb353-1c33-4f53-9238-84ea006f525c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: 6b4d0a03-bf75-4fd3-a48a-c40dd7aa72a2
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: a18e5212-a34c-495c-9b00-25af465a50a7
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First Name'
+		dataType: string
+		lineageTag: aa898e7f-7a27-43fd-b33c-ca4152f28050
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Name'
+		dataType: string
+		lineageTag: c8273d9f-2b8d-4cf3-93c0-103508b5c2df
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: ab886241-2e74-4f11-b1fb-84c7103cddf5
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country/Region
+		dataType: string
+		lineageTag: 858f82cf-9020-4f49-9251-b882cd9287c2
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 2dc819cd-35f8-4fa7-9132-7993b6585f5b
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: aaa67aec-e582-415e-a550-d539e5011ea5
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e6eefed-1c04-4c4b-9a2c-af83dbc4ae75
+		summarizeBy: count
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 1a3b2407-e5e3-44cd-a98a-dd8dd68dee4c
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: e5f5f289-0f3b-48cd-a6dc-f3de7ab24293
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 561f7298-ab87-4245-a539-cedf415c6769
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: ef6eba55-cc77-4e44-80d8-3fb675f0c9d3
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: b21fcef1-b691-464c-b4e5-d15f906cfac6
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 501a98d0-9120-4477-9c6f-3b003e6dfc4e
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fa7684e-6fde-454c-aa37-41adad58ea67
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: ed0fa13e-dbf2-407a-ad00-35edb3149ec0
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: 90018de0-f40a-4b54-a945-09f17895a8e7
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Category Code'
+		dataType: string
+		lineageTag: 8faec598-6c0f-45c6-aff0-b64ff2447932
+		summarizeBy: none
+		sourceColumn: Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Subcategory Code'
+		dataType: string
+		lineageTag: 3534c89d-e8ec-41d9-ba79-852c8f9ac638
+		summarizeBy: none
+		sourceColumn: Subcategory Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: c9bbc1e2-83be-46a7-ab15-941a2f9bdff0
+		summarizeBy: count
+		sourceColumn: Product Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 23b18828-f22b-4e3d-8b53-c751aebe2084
+		summarizeBy: none
+		sourceColumn: SOM
+
+		variation Variation
+			isDefault
+			relationship: 6356f1ef-46c3-408e-a551-1da072018242
+			defaultHierarchy: LocalDateTable_4f3f770b-5868-46da-836b-16cf7040ee60.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EOM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a2d2266f-e66a-4b15-ad0b-802e69e32508
+		summarizeBy: none
+		sourceColumn: EOM
+
+		variation Variation
+			isDefault
+			relationship: a6303c31-7008-4dbe-a1d3-c889ab265891
+			defaultHierarchy: LocalDateTable_f5673034-3d08-4fcf-bd82-3f743268b4ef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Country Code'
+		dataType: string
+		lineageTag: a87561a3-a2bc-4c56-9e89-4baa0420dfa6
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Orders (3)' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Win10\Downloads\Sample - Superstore (4).xlsx"), null, true),
+				    Orders_Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Orders_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}, {"Country/Region", type text}, {"City", type text}, {"State", type text}, {"Postal Code", Int64.Type}, {"Region", type text}, {"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type", "Product ID", "Product ID - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "Product ID - Copy", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"Product ID - Copy.1", "Product ID - Copy.2", "Product ID - Copy.3"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Product ID - Copy.1", type text}, {"Product ID - Copy.2", type text}, {"Product ID - Copy.3", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"Product ID - Copy.1", "Category Code"}, {"Product ID - Copy.2", "Subcategory Code"}, {"Product ID - Copy.3", "Product Code"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","United States","US",Replacer.ReplaceText,{"Country/Region"}),
+				    #"Split Column by Delimiter1" = Table.SplitColumn(#"Replaced Value", "Customer Name", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"Customer Name.1", "Customer Name.2"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Split Column by Delimiter1",{{"Customer Name.2", "Last Name"}, {"Customer Name.1", "First Name"}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Renamed Columns1", "Order Date", "Order Date - Copy"),
+				    #"Calculated Start of Month" = Table.TransformColumns(#"Duplicated Column1",{{"Order Date - Copy", Date.StartOfMonth, type date}}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Calculated Start of Month",{{"Order Date - Copy", "Start of Month"}}),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Renamed Columns2", "Order Date", "Order Date - Copy"),
+				    #"Calculated End of Month" = Table.TransformColumns(#"Duplicated Column2",{{"Order Date - Copy", Date.EndOfMonth, type date}}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Calculated End of Month",{{"Order Date - Copy", "EOM"}, {"Start of Month", "SOM"}}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Renamed Columns3", "Text Before Delimiter", each Text.BeforeDelimiter([Order ID], "-"), type text),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Inserted Text Before Delimiter",{{"Text Before Delimiter", "Country Code"}})
+				in
+				    #"Renamed Columns4"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

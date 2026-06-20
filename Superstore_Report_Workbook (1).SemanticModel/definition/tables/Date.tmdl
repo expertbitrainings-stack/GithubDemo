@@ -1,0 +1,53 @@
+table Date
+	lineageTag: f0017594-d2b7-4340-a722-38e655de34f3
+
+	column Date
+		formatString: General Date
+		lineageTag: 571f623d-9410-4ae6-accd-83ba78e50668
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 3475504a-8526-4de6-b730-14b34fd9bc24
+			defaultHierarchy: LocalDateTable_16212992-4db7-4b7e-8a1c-b162eed4d0a1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year' = MONTH(('Date'[Date]))&" "&YEAR(('Date'[Date]))
+		lineageTag: 3fb829fb-19a5-4c74-aa8d-ad11052df079
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year (MAX)' = MONTH(MAX('Date'[Date]))&" "&YEAR(MAX('Date'[Date]))
+		lineageTag: eae29043-d23d-413b-8d85-b856ff4e4b0a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date (MMMM DD,YYYY)' = FORMAT('Date'[Date],"MMMM DD,YYYY")
+		lineageTag: 39a33426-e194-499a-8a41-8e7f8c6996fc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Previous Year' = DATEADD('Date'[Date],-1,YEAR)
+		formatString: General Date
+		lineageTag: 2dd6d1ce-75eb-4ad2-815b-ad80f72c1ce7
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 0758b155-3cff-4063-bb9a-b1dcb8a2f5d6
+			defaultHierarchy: LocalDateTable_7167c166-ce5a-4abd-a3d3-115f020c2414.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = CALENDAR("01-01-2000",TODAY())
+
+	annotation PBI_Id = 60e7343e126b4f6c8fd54ff8ca8dbf3c
+

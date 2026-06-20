@@ -1,0 +1,59 @@
+table DateTable
+	lineageTag: 37be77fb-2bf9-46a3-a9ab-aa6410005c9b
+
+	measure 'Sum of Sales YoY% 2' =
+			
+			IF(
+				ISFILTERED('DateTable'[Date]),
+				ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+				VAR __PREV_YEAR = CALCULATE(SUM('Orders'[Sales]), DATEADD('DateTable'[Date].[Date], -1, YEAR))
+				RETURN
+					DIVIDE(SUM('Orders'[Sales]) - __PREV_YEAR, __PREV_YEAR)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 476dacfb-43a3-4a0e-b9de-2ce8e9a374c6
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "YearOverYear"
+				}
+
+	measure 'Sum of Sales YoY% 3' =
+			
+			IF(
+				ISFILTERED('DateTable'[Date]),
+				ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+				VAR __PREV_YEAR = CALCULATE(SUM('Orders'[Sales]), DATEADD('DateTable'[Date].[Date], -2, YEAR))
+				RETURN
+					DIVIDE(SUM('Orders'[Sales]) - __PREV_YEAR, __PREV_YEAR)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 94416063-e661-46f2-a328-e7648e26f60c
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "YearOverYear"
+				}
+
+	column Date
+		formatString: General Date
+		lineageTag: cb336d61-fc75-49ff-a4e5-0fd6b030dc5f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: cd8708ea-68b8-4b4f-aea0-be282f76a853
+			defaultHierarchy: LocalDateTable_a085beb9-07a2-4414-9dba-cf991f82244f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source = CALENDAR(MIN(Orders[Order Date]), MAX(Orders[Order Date]))
+
+	annotation PBI_Id = d5d9929ffeb343bf8e8455dcf9794896
+

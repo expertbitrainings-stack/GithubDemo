@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "dffba37df4d7ccf7a4bf",
+  "position": {
+    "x": 85.892992751121838,
+    "y": 44.537107352433551,
+    "z": 10000,
+    "height": 461.27718329306174,
+    "width": 397.65274421815667,
+    "tabOrder": 11007
+  },
+  "visualGroup": {
+    "displayName": "Slicer Hide/UnHide",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

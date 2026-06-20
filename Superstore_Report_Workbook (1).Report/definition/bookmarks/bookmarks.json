@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "d5ecc29a3af3d8002273",
+      "displayName": "Slicers",
+      "children": [
+        "8ecf8920333b555b3acb",
+        "d23d2346f4a9a21cbc4a"
+      ]
+    },
+    {
+      "name": "c1512125b2f6cbeaa7f8"
+    },
+    {
+      "name": "ff1f5e89efa74524a49d"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+table 'Tbl 1'
+	lineageTag: ea69d756-a204-4346-8534-a3ab800a49db
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a0748e52-1e96-4ee4-b642-7190b0ed3599
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employee
+		dataType: string
+		lineageTag: 88a7413d-f573-42a1-a7ac-cd48e68aeb34
+		summarizeBy: none
+		sourceColumn: Employee
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Login Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fb17bcf-350d-4381-9fae-4510aafa1b6f
+		summarizeBy: sum
+		sourceColumn: Login Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Logout Time'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 36b54410-f72f-438d-9d58-8ecc19359045
+		summarizeBy: none
+		sourceColumn: Logout Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 558f8931-99b3-4daa-9598-7942515e84c6
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d8b7ae72-63b4-4024-a2e7-4ad4e6245de2
+			defaultHierarchy: LocalDateTable_3ad0e4bb-2212-44d7-b497-8482df794625.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Tbl 1' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8nRR0lFyzS3Iya9MTQUyffLTM/MUQjJzoZz80hIYzyWxJFUpVidayRDIccwpyEgE0oYGQMK8IBfM1Dey1DcyMDJVio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t, Column2 = _t, Column3 = _t, Column4 = _t, Column5 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", Int64.Type}, {"Employee", type text}, {"Login Time", Int64.Type}, {"Logout Time", type time}, {"Date", type date}}),
+				    #"Appended Query" = Table.Combine({#"Changed Type1", Tbl2})
+				in
+				    #"Appended Query"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "DAXLearn2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6bb46a7-c67c-8a8a-4c5f-c5a1b117006a"
+  }
+}

@@ -1,0 +1,48 @@
+relationship 3034fac7-04d4-433e-b5a4-1c8988a25d13
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Ship Date'
+	toColumn: LocalDateTable_b7953794-8c72-4829-905c-f9a15c105d62.Date
+
+relationship d8b7ae72-63b4-4024-a2e7-4ad4e6245de2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Tbl 1'.Date
+	toColumn: LocalDateTable_3ad0e4bb-2212-44d7-b497-8482df794625.Date
+
+relationship 3c621eb4-b278-4d90-984e-97cb860bb337
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tbl2.Date
+	toColumn: LocalDateTable_7243db73-8a86-45e8-81e3-3b8294886f60.Date
+
+relationship AutoDetected_1e223eed-4e2f-4c81-8a39-03fea4f236e5
+	fromColumn: 'Tbl 1'.Employee
+	toColumn: Tbl2.Employee
+
+relationship AutoDetected_6495f029-25cf-46da-ae34-4b5aca194ee8
+	fromColumn: Orders.Region
+	toColumn: People.Region
+
+relationship 3644f4f6-9415-3366-52a3-81c2ff59a37f
+	fromColumn: Orders.'Order ID'
+	toColumn: Returns.'Order ID'
+
+relationship 3fb05ee3-0334-48a5-88be-ef2a5d1a8233
+	fromColumn: StudentSubject.StudentID
+	toColumn: Students.StudentID
+
+	annotation PBI_IsFromSource = FS
+
+relationship fb752995-fc00-4cc3-afcd-dc5fd5dce6f2
+	fromColumn: StudentSubject.SubjectID
+	toColumn: Subjects.SubjectID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 03793d8e-d325-4404-87f7-37275456ca41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_1017d19c-0f87-43e9-a011-5dff1417a0c6.Date
+
+relationship 0634fc16-eebb-275b-c3a6-22f3d61622dd
+	fromColumn: Orders.'Order Date'
+	toColumn: Date.Date
+
